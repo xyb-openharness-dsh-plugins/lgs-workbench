@@ -1,7 +1,7 @@
 {
   "name": "@xyb-community/lgs-workbench",
   "version": "0.1.0",
-  "description": "Lennox-Gastaut 综合征（LGS · 罕见病 #44）专科全流程工作台",
+  "description": "面向 Lennox-Gastaut 综合征（LGS · 小安宝 LgsPal · 罕见病 #44）患者与照护者的本机优先工作台：儿童难治性癫痫性脑病三联征评估与发作日记、慢棘慢波 SSW / 睡眠快活动阵发 GPFA 脑电特征、大麻二酚 CBD / 氯巴占 / 卢非酰胺 / 芬氟拉明联合用药与生酮饮食/VNS 迷走神经刺激管理、4 组 8 项指标与一图秀、防跌倒护具与急救预案",
   "private": true,
   "type": "module",
   "main": "./dsh/index.js",
@@ -14,13 +14,16 @@
   "files": [
     "dsh",
     "lib",
+    "schema",
+    "research",
+    "public",
     "assets",
     "cordis.patch.yml",
     "README.md",
     "NOTICE.md"
   ],
   "scripts": {
-    "check": "node scripts/check-frontend-syntax.mjs . && node scripts/check-css-classes.mjs . && node --check dsh/index.js && node --check lib/client.js && node scripts/check-workbench-package.mjs . && node scripts/check-host-contract.mjs && node scripts/smoke-activate.mjs && node scripts/check-probe-coverage.mjs && node scripts/check-version-literal.mjs && node scripts/check-static-refs.mjs && node scripts/check-choice-limit.mjs && node scripts/check-assertion-strength.mjs && node scripts/check-derivative-leftovers.mjs . && node scripts/check-trial-snapshot.mjs . --if-present && node scripts/check-primer-links.mjs && node scripts/check-agent-pane-contract.mjs . && node scripts/check-data-dir.mjs . && node scripts/check-trial-chain.mjs . && node scripts/check-trial-matching.mjs . && node scripts/check-patient-create.mjs . && node scripts/check-schema-words.mjs . && node scripts/check-placeholder-free.mjs . && node scripts/check-wording.mjs . && node scripts/check-ui-parity.mjs && node scripts/check-route-prefix.mjs",
+    "check": "node scripts/check-frontend-syntax.mjs . && node scripts/check-css-classes.mjs . && node --check dsh/index.js && node --check lib/client.js && node scripts/check-workbench-package.mjs . && node scripts/check-host-contract.mjs && node scripts/smoke-activate.mjs && node scripts/check-probe-coverage.mjs && node scripts/check-version-literal.mjs && node scripts/check-static-refs.mjs && node scripts/check-choice-limit.mjs && node scripts/check-assertion-strength.mjs && node scripts/check-derivative-leftovers.mjs . && node scripts/check-trial-snapshot.mjs . --if-present && node scripts/check-primer-links.mjs && node scripts/check-agent-pane-contract.mjs . && node scripts/check-data-dir.mjs . && node scripts/check-trial-chain.mjs . && node scripts/check-trial-matching.mjs . && node scripts/check-patient-create.mjs . && node scripts/check-schema-words.mjs . && node scripts/check-placeholder-free.mjs . && node scripts/check-wording.mjs . && node scripts/check-ui-parity.mjs && node scripts/check-route-prefix.mjs && node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/*.test.mjs",
     "check:version-literal": "node scripts/check-version-literal.mjs",
     "check:host": "node scripts/check-host-contract.mjs",
     "check:static-refs": "node scripts/check-static-refs.mjs",
@@ -32,7 +35,7 @@
     "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/*.test.mjs",
     "build:public": "node scripts/migrate-public.mjs",
     "build:version": "node scripts/build-version.mjs",
-    "build": "node scripts/build-client.mjs && node scripts/migrate-public.mjs",
+    "build": "node scripts/build-version.mjs && node scripts/build-client.mjs && node scripts/migrate-public.mjs",
     "audit": "node scripts/check-conformance.mjs .",
     "release:check": "npm run check && npm run test && npm run audit",
     "pack:check": "npm pack --dry-run",

@@ -1,0 +1,69 @@
+{
+  "disease": "Lennox-Gastaut Syndrome",
+  "diseaseZh": "Lennox-Gastaut 综合征",
+  "source": "ClinicalTrials.gov API v2",
+  "snapshotDate": "2026-11-25",
+  "retrievedAt": "2026-11-25T10:13:35.376Z",
+  "recordCount": 211,
+  "dbCount": 211,
+  "sourceStatusRows": 7,
+  "queries": [
+    {
+      "query": "Lennox-Gastaut Syndrome",
+      "source_id": "ctgov-lgs",
+      "state": "ok",
+      "total_count": 70,
+      "fetched_count": 70
+    },
+    {
+      "query": "Developmental and Epileptic Encephalopathy",
+      "source_id": "ctgov-dee",
+      "state": "ok",
+      "total_count": 54,
+      "fetched_count": 54
+    },
+    {
+      "query": "Epilepsy + Cannabidiol",
+      "source_id": "ctgov-cbd",
+      "state": "ok",
+      "total_count": 61,
+      "fetched_count": 61
+    },
+    {
+      "query": "Epilepsy + Fenfluramine",
+      "source_id": "ctgov-ffa",
+      "state": "ok",
+      "total_count": 22,
+      "fetched_count": 22
+    },
+    {
+      "query": "Epilepsy + Clobazam",
+      "source_id": "ctgov-clb",
+      "state": "ok",
+      "total_count": 20,
+      "fetched_count": 20
+    },
+    {
+      "query": "Epilepsy + Rufinamide",
+      "source_id": "ctgov-ruf",
+      "state": "ok",
+      "total_count": 12,
+      "fetched_count": 12
+    },
+    {
+      "query": "Epilepsy + Cenobamate",
+      "source_id": "ctgov-cnb",
+      "state": "ok",
+      "total_count": 21,
+      "fetched_count": 21
+    }
+  ],
+  "files": {
+    "trials.jsonl": {
+      "sha256": "be29ec9ded767a0d7f4f3ef13781c966298d56c2af7c868c462f87ff80b1f04e"
+    },
+    "trials.sqlite": {
+      "sha256": "66b65db6ff9550516901f61877f4cc885b93ab2843c397f1858b630fa572329b"
+    }
+  }
+}

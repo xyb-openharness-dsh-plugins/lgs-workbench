@@ -19,7 +19,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const APP = join(ROOT, 'prototypes/v0.2/app.js');
+const APP = [
+  join(ROOT, 'prototypes/v0.1/app.js'),
+  join(ROOT, 'prototypes/v0.2/app.js'),
+  join(ROOT, 'public/app.js')
+].find((p) => existsSync(p)) || join(ROOT, 'prototypes/v0.1/app.js');
 const fails = [], oks = [];
 
 /* 新项目从第一天起 check 必须全绿（此时还没有原型）。
@@ -27,7 +31,7 @@ const fails = [], oks = [];
    注意：skip 不是静默——它会把 skip 原因打出来，避免以后误以为已经被保护了。 */
 if (!existsSync(APP)) {
   console.log(JSON.stringify({ pass: true, skipped: true,
-    reason: 'prototypes/v0.2/app.js 还不存在（原型未开始）：探针覆盖断言暂不启用，原型落地后自动生效。',
+    reason: 'prototypes/v0.1/app.js 还不存在（原型未开始）：探针覆盖断言暂不启用，原型落地后自动生效。',
     fails: [], oks: [] }, null, 2));
   process.exit(0);
 }
@@ -83,7 +87,7 @@ if (!routes) {
   const leaves = routes.filter((r) => r.includes('/') || !prefixes.has(r));
   oks.push(`routes: 解析出 ${routes.length} 条，其中叶子 ${leaves.length} 条`);
 
-  const probeRoutes = (txt) => new Set([...txt.matchAll(/['"]([a-z][a-z0-9]*(?:\/[a-z0-9-]+)?)['"]/g)].map((m) => m[1]));
+  const probeRoutes = (txt) => new Set([...txt.matchAll(/['"]([a-z][a-z0-9]*(?:\/[a-z0-9_-]+)?)['"]/g)].map((m) => m[1]));
 
   for (const rel of ALL_ROUTE_PROBES) {
     let txt;

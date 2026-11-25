@@ -97,7 +97,7 @@ if (!existsSync(join(root, 'dsh')) && !existsSync(join(root, 'lib'))) {
   process.exit(2)
 }
 
-const ui = `${read('lib/client.js')}\n${read('public/app.js')}\n${read('public/index.html')}\n${read('prototypes/v0.2/app.js')}`
+const ui = `${read('lib/client.js')}\n${read('public/app.js')}\n${read('public/index.html')}\n${read('prototypes/v0.1/app.js')}\n${read('prototypes/v0.1/index.html')}\n${read('prototypes/v0.2/app.js')}`
 const server = `${readDirJs('dsh')}\n${readDirJs('lib')}`
 const schema = readDirJs('schema') + (() => { try { return readdirSync(join(root, 'schema')).filter((f) => f.endsWith('.sql')).map((f) => read(join('schema', f))).join('\n') } catch { return '' } })()
 
