@@ -1,0 +1,5 @@
+- insert:
+    - id: lgs-main
+      name: "@xyb-community/lgs-workbench"
+      config:
+        root: !!js dshHomePath('lgs')

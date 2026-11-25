@@ -1,0 +1,18 @@
+{
+  "packageName": "@xyb-community/lgs-workbench",
+  "title": "Lennox-Gastaut 综合征患者工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/lgs-workbench",
+  "description": "Lennox-Gastaut 综合征（LGS · 罕见病 #44）专科全流程工作台",
+  "slug": "lgs-workbench",
+  "layoutMode": "business-first",
+  "businessWidth": 0.65,
+  "targetUsers": "Lennox-Gastaut 综合征患儿家长、神经内科/儿科罕见病医生",
+  "scenario": "日常癫痫发作频次与跌倒监测、脑电图与认知发育追踪、急救用药与真实临床试验匹配",
+  "coreFlow": [
+    "进入看板查看当前档案与跌倒防摔预警",
+    "记录癫痫发作频次与脑电指标",
+    "在一图秀中对照抗癫痫药物与发作控制",
+    "在临床研究模块匹配真实试验"
+  ],
+  "completion": "输出标准化指标趋势、3D 翻转卡、一图秀多指标图表与试验推荐"
+}
